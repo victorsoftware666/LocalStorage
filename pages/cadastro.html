@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Criar Conta</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Criar Conta</h2>
+
+<input type="text" id="nome" placeholder="Nome Completo">
+
+<input type="email" id="email" placeholder="E-mail">
+
+<input type="password" id="senha" placeholder="Senha">
+
+<select id="tipo">
+<option value="Administrador">Administrador</option>
+<option value="Usuário">Usuário</option>
+</select>
+
+<button onclick="cadastrar()">Cadastrar</button>
+
+<p class="link">
+<a href="index.html">Já tem conta? Faça login</a>
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function cadastrar(){
+
+let nome = document.getElementById("nome").value
+let email = document.getElementById("email").value
+let senha = document.getElementById("senha").value
+let tipo = document.getElementById("tipo").value
+
+if(nome=="" || email=="" || senha==""){
+alert("Preencha todos os campos")
+return
+}
+
+let usuario = {
+nome:nome,
+email:email,
+senha:senha,
+tipo:tipo
+}
+
+localStorage.setItem(email,JSON.stringify(usuario))
+
+alert("Cadastro realizado com sucesso!")
+
+window.location.href="index.html"
+
+}
+
+</script>
+
+</body>
+</html>
